@@ -10,8 +10,11 @@ add_executable(convert src/main.cpp)
 add_library(argparse INTERFACE)
 target_include_directories(argparse INTERFACE include/argparse)
 
+add_library(json INTERFACE)
+target_include_directories(json INTERFACE include/json)
+
 set(CPR_CURL_USE_LIBPSL OFF CACHE BOOL "" FORCE)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 add_subdirectory("${CMAKE_SOURCE_DIR}/include/cpr-1.15.1")
 
-target_link_libraries(convert PRIVATE argparse cpr)
+target_link_libraries(convert PRIVATE argparse cpr json)
